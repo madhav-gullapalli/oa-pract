@@ -51,6 +51,9 @@ def main():
             ep.write_text(''.join((e if isinstance(e,str) else json.dumps(e))+'\n' for e in events))
             try:
                 p=subprocess.run([exe,str(cp),str(ep)],capture_output=True,text=True,timeout=5)
+                if p.stderr:
+                    print(f'--- Debug output: {name} ---', flush=True)
+                    print(p.stderr, end='' if p.stderr.endswith('\n') else '\n', flush=True)
                 actual=[json.loads(line) for line in p.stdout.splitlines()]
                 if p.returncode==0 and actual==expected:
                     print('PASS',name);score+=1;continue
@@ -60,7 +63,6 @@ def main():
                         print('  Response',i,': expected',json.dumps(b),'got',json.dumps(a));break
                 else:
                     print('  Expected',len(expected),'responses, got',len(actual),'exit',p.returncode)
-                    if p.stderr: print(' ',p.stderr.strip())
             except Exception as e:
                 print('FAIL',name,':',e)
     print(f'Score: {score}/{len(cases)}')
