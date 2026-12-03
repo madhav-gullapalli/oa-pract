@@ -1,0 +1,2 @@
+{"type":"deposit","ref":"d1","wallet":"B","amount":200}
+{"type":"balance","wallet":"B"}

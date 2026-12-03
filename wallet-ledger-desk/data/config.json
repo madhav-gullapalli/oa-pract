@@ -1,0 +1,15 @@
+{
+  "wallets": [
+    {
+      "id": "A",
+      "opening": 1000
+    },
+    {
+      "id": "B",
+      "opening": 0
+    }
+  ],
+  "fee": 10,
+  "schedules": [],
+  "page_limit": 5
+}

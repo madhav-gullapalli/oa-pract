@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.16)
+project(wallet_ledger LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+find_path(BOOST_HEADERS boost/json/src.hpp REQUIRED)
+add_executable(wallet src/main.cpp src/json.cpp src/config.cpp src/ledger.cpp src/transfer.cpp src/balance.cpp src/history.cpp src/schedule.cpp src/dispatch.cpp)
+target_include_directories(wallet PRIVATE include ${BOOST_HEADERS})
