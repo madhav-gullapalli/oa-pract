@@ -1,0 +1,1 @@
+{"routes":[{"id":"R1","zone":"N","capacity":3000,"base":250,"per_kg":100}],"events":[{"type":"book","parcel":{"id":"P1","customer":"alice","zone":"N","service":"standard","grams":1500}}]}

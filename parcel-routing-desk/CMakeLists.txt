@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.16)
+project(parcel_desk LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+find_path(BOOST_HEADERS boost/json/src.hpp REQUIRED)
+add_executable(parcel src/main.cpp src/json.cpp src/validation.cpp src/capacity.cpp src/routing.cpp src/pricing.cpp src/booking.cpp src/report.cpp src/engine.cpp src/history.cpp src/ledger.cpp)
+target_include_directories(parcel PRIVATE include ${BOOST_HEADERS})
